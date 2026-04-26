@@ -8,6 +8,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.dsl.IntegrationFlow;
 import org.springframework.integration.handler.LoggingHandler.Level;
+import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.kafka.support.KafkaHeaders;
 
 import java.util.List;
 
@@ -22,6 +24,10 @@ public class MyFlowConfiguration {
                     // IN order
                     var orders = (List<OrderIntegrationPayload>) message.getPayload();
                     orders.forEach(ip -> log.info(ip.toString()));
+
+                    // We get the acknowledgement here in order to tell the broker that this offset is now handled.
+                    var acknowledgment = (Acknowledgment) message.getHeaders().get(KafkaHeaders.ACKNOWLEDGMENT);
+                    acknowledgment.acknowledge();
                 })
                 .get();
     }

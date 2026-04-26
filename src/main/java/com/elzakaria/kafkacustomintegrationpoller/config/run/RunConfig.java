@@ -44,9 +44,9 @@ public class RunConfig {
     @Bean
     public CommandLineRunner runShowcase(KafkaTemplate<String, OrderNotif> kafkaTemplate) {
         return args -> {
-            //showcasePairComplete(kafkaTemplate);
+            showcasePairComplete(kafkaTemplate);
             //showcaseDeleteOnly(kafkaTemplate);
-            showcaseInsertOnly(kafkaTemplate);
+            //showcaseInsertOnly(kafkaTemplate);
         };
     }
 

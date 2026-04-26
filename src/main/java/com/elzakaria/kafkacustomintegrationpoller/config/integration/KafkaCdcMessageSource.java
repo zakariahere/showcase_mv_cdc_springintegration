@@ -45,7 +45,9 @@ public class KafkaCdcMessageSource extends AbstractMessageSource<OrderNotif> {
         // 1. Poll principal
         ConsumerRecords<String, OrderNotif> records = consumer.poll(Duration.ofMillis(1000));
 
-        if (records.isEmpty()) return null;
+        if (records.isEmpty()) {
+            return null;
+        }
 
         List<ConsumerRecord<String, OrderNotif>> allRecords = new ArrayList<>();
         records.forEach(allRecords::add);
