@@ -1,7 +1,10 @@
 package com.elzakaria.kafkacustomintegrationpoller.model;
 
 
+import lombok.ToString;
+
 /// Model representing Order Integration payload
+@ToString
 public class OrderIntegrationPayload {
     private final int id;
     private OrderNotif before; // op_val = "0"

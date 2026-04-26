@@ -58,7 +58,7 @@ public class KafkaCdcMessageSource extends AbstractMessageSource<OrderNotif> {
         if ("0".equals(last.value().getOp_val())) {
 
             // On tente d'abord de voir si la suite est déjà dans les tuyaux
-            ConsumerRecords<String, OrderNotif> nextCheck = consumer.poll(Duration.ofMillis(50));
+            ConsumerRecords<String, OrderNotif> nextCheck = consumer.poll(Duration.ofMillis(500));
 
             if (!nextCheck.isEmpty()) {
                 nextCheck.forEach(allRecords::add);
