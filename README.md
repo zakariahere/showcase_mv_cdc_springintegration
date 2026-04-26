@@ -85,8 +85,8 @@ flowchart TD
     G --> O
     L --> O
     M --> O
-    O --> P[build ack callback commitSync(offset+1)]
-    P --> Q[emit Message<List<OrderIntegrationPayload>>]
+    O --> P[build ack callback commitSync offset plus one]
+    P --> Q[emit payload list of OrderIntegrationPayload]
 ```
 
 ---
