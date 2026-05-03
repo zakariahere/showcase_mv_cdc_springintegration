@@ -9,6 +9,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.clients.consumer.OffsetAndMetadata;
 import org.apache.kafka.common.TopicPartition;
 import org.jspecify.annotations.Nullable;
+import org.springframework.context.annotation.Profile;
 import org.springframework.integration.endpoint.AbstractMessageSource;
 import org.springframework.integration.support.MessageBuilder;
 import org.springframework.kafka.support.Acknowledgment;
@@ -23,6 +24,7 @@ import java.util.List;
 
 
 @Component
+@Profile("!acker & !striped")
 @Slf4j
 public class KafkaCdcMessageSource extends AbstractMessageSource<OrderNotif> {
 

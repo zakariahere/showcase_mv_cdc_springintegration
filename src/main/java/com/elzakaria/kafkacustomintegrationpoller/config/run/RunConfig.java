@@ -73,10 +73,10 @@ public class RunConfig {
         orderNotif4.setOp_val("1");
         orderNotif4.setName("after");
 
-        kafkaTemplate.send("myflowtopic", "123", orderNotif);
-        kafkaTemplate.send("myflowtopic", "123", orderNotif2);
-        kafkaTemplate.send("myflowtopic", "123", orderNotif3);
-        kafkaTemplate.send("myflowtopic", "123", orderNotif4);
+        kafkaTemplate.send("myflowtopic", String.valueOf(orderNotif.getId()), orderNotif);
+        kafkaTemplate.send("myflowtopic", String.valueOf(orderNotif2.getId()), orderNotif2);
+        kafkaTemplate.send("myflowtopic", String.valueOf(orderNotif3.getId()), orderNotif3);
+        kafkaTemplate.send("myflowtopic", String.valueOf(orderNotif4.getId()), orderNotif4);
     }
 
     private void showcaseDeleteOnly(@NonNull KafkaTemplate<String, OrderNotif> kafkaTemplate) {
